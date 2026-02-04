@@ -346,6 +346,66 @@
       .cert-list li:nth-child(8) { transition-delay: 0.8s; }
       .cert-list li:nth-child(9) { transition-delay: 0.9s; }
 
+
+      /* ===== SKILLS SLIDER ===== */
+      .skills-slider {
+        overflow: hidden;
+      }
+
+      /* ===== FIX SIZE SKILLS CARD ===== */
+      .skills-slider {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .skills-wrapper {
+        position: relative;
+      }
+
+      .skills-page {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        transform: translateX(30px);
+        pointer-events: none;
+        transition: all 0.5s ease;
+      }
+
+      .skills-page.active {
+        position: relative;
+        opacity: 1;
+        transform: translateX(0);
+        pointer-events: auto;
+      }
+
+
+      .skills-nav {
+        margin-top: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+      }
+
+      .skills-nav button {
+        background: #1ea7ff;
+        border: none;
+        color: #fff;
+        padding: 8px 14px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .skills-nav button:hover {
+        background: #4fc3ff;
+      }
+
+      #skillPageIndicator {
+        font-size: 0.9rem;
+        color: #8fd4ff;
+      }
+
       
   
     </style>
@@ -382,7 +442,12 @@
                 </a>
 
 
-                <a href="#"> <i class="fas fa-globe"></i> www.dithubs.com </a>
+                <a href="https://dithubs.com" target="_blank"> <i class="fas fa-globe"></i> www.dithubs.com </a>
+                
+                  <a href="https://github.com/dithub23" target="_blank">
+                  <i class="fab fa-github"></i> github
+                </a>
+              
               </div>
             </div>
           </div>
@@ -408,45 +473,181 @@
               </p>
             </div>
 
+            <!-- SKILL NEW -->
+
             <div class="section-card">
               <h2 class="section-title">SKILLS</h2>
 
-              <div class="skill-item">
-                <div class="skill-name">
-                  <span>Drilling Engineer & Analysis</span><span>95%</span>
-                </div>
-                <div class="progress-bar">
-                  <div class="progress" data-width="95%"></div>
-                </div>
-              </div>
+              <div class="skills-slider">
+                <div class="skills-wrapper">
 
-              <div class="skill-item">
-                <div class="skill-name">
-                  <span>Cybersecurity Red Team </span><span>90%</span>
-                </div>
-                <div class="progress-bar">
-                  <div class="progress" data-width="90%"></div>
-                </div>
-              </div>
+                  <!-- ================= PAGE 1 ================= -->
+                  <div class="skills-page active">
+                    <div class="skill-item">
+                      <div class="skill-name">
+                        <span>Drilling Engineer & Analysis</span><span>95%</span>
+                      </div>
+                      <div class="progress-bar">
+                        <div class="progress" data-width="95%"></div>
+                      </div>
+                    </div>
 
-              <div class="skill-item">
-                <div class="skill-name">
-                  <span>Cybersecurity Blue Team</span><span>85%</span>
-                </div>
-                <div class="progress-bar">
-                  <div class="progress" data-width="85%"></div>
-                </div>
-              </div>
+                    <div class="skill-item">
+                      <div class="skill-name">
+                        <span>Cybersecurity Red Team</span><span>90%</span>
+                      </div>
+                      <div class="progress-bar">
+                        <div class="progress" data-width="90%"></div>
+                      </div>
+                    </div>
 
-              <div class="skill-item">
-                <div class="skill-name">
-                  <span>Laravel Basic</span><span>70%</span>
+                    <div class="skill-item">
+                      <div class="skill-name">
+                        <span>Cybersecurity Blue Team</span><span>85%</span>
+                      </div>
+                      <div class="progress-bar">
+                        <div class="progress" data-width="85%"></div>
+                      </div>
+                    </div>
+
+                    <div class="skill-item">
+                      <div class="skill-name">
+                        <span>Laravel Basic</span><span>70%</span>
+                      </div>
+                      <div class="progress-bar">
+                        <div class="progress" data-width="70%"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- ================= PAGE 2 ================= -->
+                  <div class="skills-page">
+                    <div class="skill-item">
+                      <div class="skill-name">
+                        <span>Web Penetration Testing</span><span>85%</span>
+                      </div>
+                      <div class="progress-bar">
+                        <div class="progress" data-width="85%"></div>
+                      </div>
+                    </div>
+
+                    <div class="skill-item">
+                      <div class="skill-name">
+                        <span>Vulnerability Assessment</span><span>88%</span>
+                      </div>
+                      <div class="progress-bar">
+                        <div class="progress" data-width="88%"></div>
+                      </div>
+                    </div>
+
+                    <div class="skill-item">
+                      <div class="skill-name">
+                        <span>SOC Monitoring (Wazuh)</span><span>80%</span>
+                      </div>
+                      <div class="progress-bar">
+                        <div class="progress" data-width="80%"></div>
+                      </div>
+                    </div>
+
+                    <div class="skill-item">
+                      <div class="skill-name">
+                        <span>Incident Response</span><span>78%</span>
+                      </div>
+                      <div class="progress-bar">
+                        <div class="progress" data-width="78%"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- ================= PAGE 3 ================= -->
+                  <div class="skills-page">
+                    <div class="skill-item">
+                      <div class="skill-name">
+                        <span>Linux Administration</span><span>82%</span>
+                      </div>
+                      <div class="progress-bar">
+                        <div class="progress" data-width="82%"></div>
+                      </div>
+                    </div>
+
+                    <div class="skill-item">
+                      <div class="skill-name">
+                        <span>Networking & TCP/IP</span><span>80%</span>
+                      </div>
+                      <div class="progress-bar">
+                        <div class="progress" data-width="80%"></div>
+                      </div>
+                    </div>
+
+                    <div class="skill-item">
+                      <div class="skill-name">
+                        <span>SIEM Analysis</span><span>75%</span>
+                      </div>
+                      <div class="progress-bar">
+                        <div class="progress" data-width="75%"></div>
+                      </div>
+                    </div>
+
+                    <div class="skill-item">
+                      <div class="skill-name">
+                        <span>Log Analysis</span><span>78%</span>
+                      </div>
+                      <div class="progress-bar">
+                        <div class="progress" data-width="78%"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- ================= PAGE 4 ================= -->
+                  <div class="skills-page">
+                    <div class="skill-item">
+                      <div class="skill-name">
+                        <span>HTML, CSS, JavaScript</span><span>75%</span>
+                      </div>
+                      <div class="progress-bar">
+                        <div class="progress" data-width="75%"></div>
+                      </div>
+                    </div>
+
+                    <div class="skill-item">
+                      <div class="skill-name">
+                        <span>Risk Assessment</span><span>85%</span>
+                      </div>
+                      <div class="progress-bar">
+                        <div class="progress" data-width="85%"></div>
+                      </div>
+                    </div>
+
+                    <div class="skill-item">
+                      <div class="skill-name">
+                        <span>Critical Thinking</span><span>90%</span>
+                      </div>
+                      <div class="progress-bar">
+                        <div class="progress" data-width="90%"></div>
+                      </div>
+                    </div>
+
+                    <div class="skill-item">
+                      <div class="skill-name">
+                        <span>Technical Reporting</span><span>88%</span>
+                      </div>
+                      <div class="progress-bar">
+                        <div class="progress" data-width="88%"></div>
+                      </div>
+                    </div>
+                  </div>
+
                 </div>
-                <div class="progress-bar">
-                  <div class="progress" data-width="70%"></div>
+
+                <!-- NAVIGATION -->
+                <div class="skills-nav">
+                  <button id="prevSkill"><i class="fas fa-chevron-left"></i></button>
+                  <span id="skillPageIndicator">1 / 4</span>
+                  <button id="nextSkill"><i class="fas fa-chevron-right"></i></button>
                 </div>
               </div>
             </div>
+
 
             <div class="section-card">
               <h2 class="section-title">INTERESTS & FOCUS</h2>
@@ -537,9 +738,18 @@
             <div class="section-card">
               <h2 class="section-title">COURSE & TRAINING</h2>
               <p class="reveal-text delay-3">
+
                 <!-- CERTIFICATIONS -->
+
                 <section class="certifications">
                   <ul class="cert-list">
+
+                    <li class="reveal-text">
+                      <i class="fab fa-laravel"></i>
+                      <strong>Laravel Full Stack</strong>
+                      <span class="date">January 2026</span>
+                    </li>
+
                     <li class="reveal-text">
                       <i class="fas fa-user-secret"></i>
                       <strong>Red Team Cybersecurity</strong>
@@ -647,6 +857,56 @@
 
         cards.forEach((card) => observer.observe(card));
       });
+
+    // ===== SKILLS SLIDER SCRIPT (FIX SIZE VERSION) =====
+      document.addEventListener("DOMContentLoaded", () => {
+        let currentSkillPage = 0;
+
+        const skillPages = document.querySelectorAll(".skills-page");
+        const indicator = document.getElementById("skillPageIndicator");
+        const nextBtn = document.getElementById("nextSkill");
+        const prevBtn = document.getElementById("prevSkill");
+
+        function updateSkillSlider() {
+          skillPages.forEach((page, index) => {
+            if (index === currentSkillPage) {
+              page.classList.add("active");
+
+              // reset & animate progress bar
+              page.querySelectorAll(".progress").forEach((bar) => {
+                bar.style.width = "0";
+                setTimeout(() => {
+                  bar.style.width = bar.getAttribute("data-width");
+                }, 200);
+              });
+            } else {
+              page.classList.remove("active");
+            }
+          });
+
+          indicator.textContent = `${currentSkillPage + 1} / ${skillPages.length}`;
+        }
+
+        nextBtn.addEventListener("click", () => {
+          if (currentSkillPage < skillPages.length - 1) {
+            currentSkillPage++;
+            updateSkillSlider();
+          }
+        });
+
+        prevBtn.addEventListener("click", () => {
+          if (currentSkillPage > 0) {
+            currentSkillPage--;
+            updateSkillSlider();
+          }
+        });
+
+        // init
+        updateSkillSlider();
+      });
+
+
+
     </script>
   </body>
 </html>
