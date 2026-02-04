@@ -176,14 +176,14 @@
         border-radius: 5px;
       }
 
-      /* Skills Slider - Bullet Style */
+      /* Skills Slider */
       .skills-slider {
         position: relative;
         overflow: hidden;
       }
       .skills-wrapper {
         position: relative;
-        min-height: 220px; /* menjaga tinggi agar tidak loncat-loncat */
+        min-height: 220px;
       }
       .skills-page {
         position: absolute;
@@ -200,6 +200,7 @@
         pointer-events: auto;
       }
 
+      /* Arrow Navigation */
       .skills-nav {
         margin-top: 16px;
         display: flex;
@@ -212,27 +213,30 @@
         color: #8fd4ff;
         opacity: 0.9;
       }
-      .dots-container {
+      .arrows-container {
         display: flex;
-        gap: 14px;
+        align-items: center;
+        gap: 40px;
       }
-      .dot {
-        width: 12px;
-        height: 12px;
-        background: #3a4b7a;
-        border-radius: 50%;
+      .arrow {
+        font-size: 1.4rem;
+        color: #8fd4ff;
+        opacity: 0.6;
         cursor: pointer;
-        transition: all 0.3s ease;
-        border: 2px solid transparent;
+        transition: all 0.25s ease;
+        padding: 6px 10px;
+        border-radius: 8px;
       }
-      .dot.active {
-        background: #1ea7ff;
-        border-color: #4fc3ff;
-        transform: scale(1.25);
+      .arrow:hover,
+      .arrow:active {
+        opacity: 1;
+        background: rgba(30, 167, 255, 0.15);
+        transform: scale(1.15);
       }
-      .dot:hover {
-        background: #4fc3ff;
-        transform: scale(1.2);
+      .arrow.disabled {
+        opacity: 0.25;
+        cursor: not-allowed;
+        transform: none;
       }
 
       /* ================= INTERESTS ================= */
@@ -419,12 +423,12 @@
         .title {
           font-size: 1rem;
         }
-        .dots-container {
-          gap: 12px;
+        .arrows-container {
+          gap: 30px;
         }
-        .dot {
-          width: 10px;
-          height: 10px;
+        .arrow {
+          font-size: 1.3rem;
+          padding: 4px 8px;
         }
         .skills-nav-top {
           font-size: 0.8rem;
@@ -638,16 +642,14 @@
                   </div>
                 </div>
 
-                <!-- Navigation: indicator di atas, bullet di bawah -->
+                <!-- Arrow Navigation -->
                 <div class="skills-nav">
                   <div class="skills-nav-top" id="skillPageIndicator">
                     1 / 4
                   </div>
-                  <div class="dots-container">
-                    <div class="dot active" data-page="0"></div>
-                    <div class="dot" data-page="1"></div>
-                    <div class="dot" data-page="2"></div>
-                    <div class="dot" data-page="3"></div>
+                  <div class="arrows-container">
+                    <i class="fas fa-chevron-left arrow" id="prevSkill"></i>
+                    <i class="fas fa-chevron-right arrow" id="nextSkill"></i>
                   </div>
                 </div>
               </div>
@@ -792,7 +794,7 @@
     <!-- SCRIPT -->
     <script>
       document.addEventListener("DOMContentLoaded", () => {
-        // Intersection Observer untuk animasi
+        // Intersection Observer untuk animasi masuk
         const cards = document.querySelectorAll(".section-card");
         const observer = new IntersectionObserver(
           (entries) => {
@@ -819,10 +821,11 @@
         );
         cards.forEach((card) => observer.observe(card));
 
-        // Skills Slider - Bullet + Indicator di atas
+        // Skills Slider - Arrow Navigation
         let currentSkillPage = 0;
         const skillPages = document.querySelectorAll(".skills-page");
-        const dots = document.querySelectorAll(".dot");
+        const prevBtn = document.getElementById("prevSkill");
+        const nextBtn = document.getElementById("nextSkill");
         const indicator = document.getElementById("skillPageIndicator");
 
         function updateSkillSlider() {
@@ -838,21 +841,30 @@
             }
           });
 
-          dots.forEach((dot, index) => {
-            dot.classList.toggle("active", index === currentSkillPage);
-          });
+          prevBtn.classList.toggle("disabled", currentSkillPage === 0);
+          nextBtn.classList.toggle(
+            "disabled",
+            currentSkillPage === skillPages.length - 1,
+          );
 
           indicator.textContent = `${currentSkillPage + 1} / ${skillPages.length}`;
         }
 
-        dots.forEach((dot, index) => {
-          dot.addEventListener("click", () => {
-            currentSkillPage = index;
+        prevBtn.addEventListener("click", () => {
+          if (currentSkillPage > 0) {
+            currentSkillPage--;
             updateSkillSlider();
-          });
+          }
         });
 
-        // Inisialisasi
+        nextBtn.addEventListener("click", () => {
+          if (currentSkillPage < skillPages.length - 1) {
+            currentSkillPage++;
+            updateSkillSlider();
+          }
+        });
+
+        // Inisialisasi pertama
         updateSkillSlider();
       });
     </script>
