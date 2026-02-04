@@ -406,6 +406,118 @@
         color: #8fd4ff;
       }
 
+
+
+            /* ===== RESPONSIVE ===== */
+      @media (max-width: 900px) {
+        .header-inner {
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
+        }
+
+        .header-text {
+          flex: unset;
+        }
+
+        .name {
+          font-size: 2rem;
+        }
+
+        .title {
+          font-size: 1.1rem;
+        }
+
+        .contact-bar {
+          justify-content: center;
+          gap: 15px;
+          font-size: 0.85rem;
+        }
+
+        .contact-bar a {
+          display: flex;
+          align-items: center;
+          gap: 5px;
+        }
+
+        .content {
+          grid-template-columns: 1fr;
+          padding: 30px 20px;
+          gap: 30px;
+        }
+
+        .skills-nav button {
+          padding: 6px 10px;
+          font-size: 0.9rem;
+        }
+
+        .skill-name {
+          font-size: 0.9rem;
+        }
+
+        .progress-bar {
+          height: 8px;
+        }
+
+        .interest-icons {
+          gap: 18px;
+          font-size: 2rem;
+          justify-content: center;
+        }
+
+        .section-card {
+          padding: 20px;
+        }
+
+        .section-title {
+          font-size: 1.3rem;
+        }
+
+        .year {
+          font-size: 0.95rem;
+        }
+
+        .position {
+          font-size: 1rem;
+        }
+
+        .company {
+          font-size: 0.85rem;
+        }
+
+        .cert-list li strong {
+          font-size: 0.95rem;
+        }
+
+        .cert-list li .date {
+          font-size: 12px;
+        }
+      }
+
+      @media (max-width: 500px) {
+        .photo-box {
+          width: 120px;
+          height: 120px;
+        }
+
+        .name {
+          font-size: 1.6rem;
+        }
+
+        .title {
+          font-size: 1rem;
+        }
+
+        .skills-nav {
+          flex-direction: column;
+          gap: 10px;
+        }
+
+        .skills-nav button {
+          width: 100%;
+        }
+      }
+
       
   
     </style>
